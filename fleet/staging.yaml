@@ -10,7 +10,8 @@ kind: Profile
 name: staging
 description: A sample staging profile.
 attributes:
-  domain: stg.sturgelose.com
+  domain: sturgelose.com
+  stage: stg
 ---
 # A sharing cluster sets no facts. It uses the facts of pi.
 apiVersion: betwixt.dev/v1alpha1

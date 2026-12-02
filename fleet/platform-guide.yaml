@@ -1,0 +1,53 @@
+# The rules of the platform for AI agents that write applications. The MCP
+# tool platform_guide returns them. The skill write-platform-guide wrote the
+# first version, and the infra team reviews each change in a pull request.
+apiVersion: betwixt.dev/v1alpha1
+kind: PlatformGuide
+name: default
+description: The rules of the lab platform for agents that write applications.
+rules:
+  - name: expose-services
+    rule: |
+      Expose an HTTP service with an `HTTPRoute` of the Gateway API.
+      Attach it to the Gateway `public` in the namespace `envoy-gateway-system`, with `sectionName: http`.
+      Put the `HTTPRoute` in the namespace of the application. Do not set `metadata.namespace`.
+      Never use an `Ingress`. Never use a Service of the type `LoadBalancer`. The cluster has no load balancer.
+      If the chart has a value for an `HTTPRoute`, use it. Otherwise add the `HTTPRoute` in a manifests component.
+      Take the API version of `HTTPRoute` from the tool `cluster_api_versions`.
+    example: |
+      kind: HTTPRoute
+      metadata:
+        name: checkout
+      spec:
+        parentRefs:
+          - name: public
+            namespace: envoy-gateway-system
+            sectionName: http
+        hostnames:
+          - !bx.fmt "checkout-{attr.stage}.{attr.domain}"
+        rules:
+          - backendRefs:
+              - name: checkout
+                port: 80
+  - name: public-hostnames
+    rule: |
+      Build a public host name from the attributes `stage` and `domain`: `<application>-<stage>.<domain>`.
+      In a values file or a manifest file, write `!bx.fmt "<application>-{attr.stage}.{attr.domain}"`.
+      A host name is exactly one level below the domain. Never add a second level, such as `<application>.<stage>.<domain>`.
+      The certificate at the edge covers only one level, so a deeper name gets no valid HTTPS.
+      Never write a domain or a stage as text in a file.
+  - name: depend-on-the-gateway
+    rule: |
+      An application that has an `HTTPRoute` sets `dependsOn: [platform/envoy-gateway]` in its application file.
+      Then Betwixt deploys the application only after the Gateway is healthy in the cluster.
+  - name: tls-at-the-edge
+    rule: |
+      TLS ends at Cloudflare. The tunnel sends plain HTTP to the Gateway.
+      Use only the listener `http` of the Gateway `public`. Do not add TLS to an `HTTPRoute`.
+      The cluster has no certificate issuer. Do not create a `Certificate`, an `Issuer`, or a `ClusterIssuer`.
+  - name: service-dns-names
+    rule: |
+      The stages lab and staging share one Kubernetes cluster. In staging, Betwixt adds the prefix `stg-` to the namespace of each application.
+      To call a service of another application, build its DNS name with `cluster.namespacePrefix`.
+      Example: `!bx.fmt "http://payments.{cluster.namespacePrefix}payments.svc"`.
+      Each namespaced resource must be in the namespace of the application. Do not set `metadata.namespace` to another namespace.

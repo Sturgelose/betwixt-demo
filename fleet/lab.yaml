@@ -9,7 +9,8 @@ kind: Profile
 name: lab
 description: The Raspberry Pi of the lab.
 attributes:
-  domain: lab.sturgelose.com
+  domain: sturgelose.com
+  stage: lab
 ---
 # A cluster is one Kubernetes cluster with Argo CD, or a share of the
 # Kubernetes cluster of another cluster. It belongs to one profile.
