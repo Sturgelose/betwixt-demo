@@ -1,0 +1,34 @@
+name: preview
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+env:
+  BETWIXT_SERVER: https://betwixt-api.sturgelose.com
+  BETWIXT_ORG: foobar
+  BETWIXT_AUDIENCE_BASE: https://betwixt.sturgelose.com
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: Sturgelose/betwixt-cli@v0.2.0
+      # The fleet gets no preview yet: Sturgelose/betwixt#178.
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          status=0
+          for app in apps/*/; do
+            betwixt push --mode preview --dir "$app" || status=1
+          done
+          exit $status
