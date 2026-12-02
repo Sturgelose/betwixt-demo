@@ -1,0 +1,9 @@
+apiVersion: betwixt.dev/v1alpha1
+application: crd-check
+project: lab
+namespace: crd-check
+components:
+  - name: crd
+    manifests: [crd.yaml]
+profiles:
+  lab: {}
