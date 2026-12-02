@@ -23,11 +23,11 @@ jobs:
         with:
           fetch-depth: 0
       - uses: Sturgelose/betwixt-cli@v0.2.0
-      # The fleet gets no preview yet: Sturgelose/betwixt#178.
       - env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           status=0
+          betwixt apply -f fleet --preview || status=1
           for app in apps/*/; do
             betwixt push --mode preview --dir "$app" || status=1
           done
