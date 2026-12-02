@@ -12,5 +12,9 @@ components:
   - name: gateway
     manifests: [gateway.yaml]
     after: [gateway-helm]
+# An application that depends on this add-on targets lab and staging, so the
+# add-on lists both profiles. The profile staging has only the sharing cluster
+# pi-staging, so it gets no render there and uses the add-on in pi.
 profiles:
   lab: {}
+  staging: {}
