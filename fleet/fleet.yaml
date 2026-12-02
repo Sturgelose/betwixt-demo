@@ -17,7 +17,11 @@ attributes:
   domain:
     type: string
     required: true
-    description: The base DNS domain of the cluster.
+    description: The base DNS domain. A public host name is one level below it.
+  stage:
+    type: string
+    required: true
+    description: The short name of the stage in a public host name, for example lab or stg.
 ---
 # A project groups applications and names the team that owns them.
 # An application can deploy only to the profiles of its project.
