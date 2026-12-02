@@ -28,9 +28,22 @@ description: The applications of the lab.
 owners: [team:coolteam]
 profiles: [lab, staging]
 ---
+# A platform project holds the add-ons: the tools of the platform that all
+# applications use. Only an add-on can hold resources for the whole cluster,
+# for example CRDs. An add-on runs only in owner clusters, so pi-staging uses
+# the add-ons of pi.
+apiVersion: betwixt.dev/v1alpha1
+kind: Project
+name: platform
+description: The add-ons of the lab.
+platform: true
+owners: [team:coolteam]
+profiles: [lab, staging]
+---
 # A trust rule tells which CI jobs can push applications, without a secret.
 # This rule trusts the GitHub Actions OIDC token of this repository.
 # A deploy is allowed only from main. A preview is allowed from any branch.
+# A trust rule must name a platform project to push to it.
 apiVersion: betwixt.dev/v1alpha1
 kind: TrustRule
 name: lab-deploy
@@ -41,7 +54,7 @@ claims:
 modes:
   deploy: { ref: refs/heads/main }
   preview: {}
-projects: [lab]
+projects: [lab, platform]
 ---
 # The pipeline sets the order of the stages. Each stage is one profile.
 # A stage without `after` is a first stage. Thus a new version goes to lab
