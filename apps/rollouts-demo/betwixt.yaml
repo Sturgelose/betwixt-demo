@@ -2,9 +2,10 @@ apiVersion: betwixt.dev/v1alpha1
 application: rollouts-demo
 project: lab
 namespace: rollouts-demo
+dependsOn: [platform/envoy-gateway]
 components:
   - name: rollouts-demo
-    manifests: [manifests.yaml]
+    manifests: [manifests.yaml, route.yaml]
 profiles:
   lab: {}
   staging: {}

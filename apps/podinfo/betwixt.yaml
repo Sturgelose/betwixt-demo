@@ -2,6 +2,7 @@ apiVersion: betwixt.dev/v1alpha1
 application: podinfo
 project: lab
 namespace: podinfo
+dependsOn: [platform/envoy-gateway]
 components:
   - name: podinfo
     chart:
