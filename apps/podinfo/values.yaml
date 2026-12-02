@@ -5,3 +5,11 @@ resources:
     memory: 32Mi
 ingress:
   enabled: false
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: public
+      namespace: envoy-gateway-system
+      sectionName: http
+  hostnames:
+    - !bx.fmt "podinfo-{attr.stage}.{attr.domain}"
