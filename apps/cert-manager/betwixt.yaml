@@ -1,0 +1,13 @@
+apiVersion: betwixt.dev/v1alpha1
+application: cert-manager
+project: platform
+namespace: cert-manager
+components:
+  - name: cert-manager
+    chart:
+      oci: oci://quay.io/jetstack/charts/cert-manager
+      version: v1.21.3
+      digest: sha256:9ec67938b2981d8b333af61b3fcf53e26b4f6f5deb7ccda3de4ea116bb373a17
+    values: [values.yaml]
+profiles:
+  lab: {}
