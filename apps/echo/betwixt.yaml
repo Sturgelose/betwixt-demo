@@ -2,10 +2,8 @@ apiVersion: betwixt.dev/v1alpha1
 application: echo
 project: lab
 namespace: echo
-dependsOn: [platform/envoy-gateway]
 components:
   - name: echo
-    manifests: [manifests.yaml, route.yaml]
+    manifests: [manifests.yaml]
 profiles:
   lab: {}
-  staging: {}
