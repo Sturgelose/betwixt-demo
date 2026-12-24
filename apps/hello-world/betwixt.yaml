@@ -1,0 +1,9 @@
+apiVersion: betwixt.dev/v1alpha1
+project: platform
+application: hello-world
+dependsOn: [platform/envoy-gateway]
+components:
+  - name: manifests
+    manifests: [manifests]
+profiles:
+  lab: {}
